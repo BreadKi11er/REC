@@ -1,0 +1,371 @@
+{
+  "story": {
+    "schinese": [
+      "剧情",
+      "故事"
+    ],
+    "english": [
+      "great story",
+      "good story",
+      "storyline",
+      "plot",
+      "interesting story",
+      "amazing story",
+      "story good",
+      "story line",
+      "nice story",
+      "love story",
+      "history",
+      "beautiful story",
+      "dialogue",
+      "story gameplay",
+      "story amazing",
+      "story telling",
+      "short story",
+      "best story",
+      "loved story",
+      "story mode",
+      "enjoyed story",
+      "cute story",
+      "cool story",
+      "little story",
+      "like story",
+      "awesome story",
+      "story love",
+      "excellent story",
+      "wonderful story",
+      "story play",
+      "touching story",
+      "story rich",
+      "story like",
+      "play story",
+      "great storyline",
+      "boring story",
+      "liked story",
+      "lovely story",
+      "story ever",
+      "good storyline",
+      "story awesome",
+      "incredible story",
+      "enjoyable story",
+      "better story",
+      "rich story",
+      "story loved",
+      "more story",
+      "funny story",
+      "sweet story",
+      "good plot",
+      "unique story",
+      "story cute",
+      "story recommend"
+    ]
+  },
+  "combat": {
+    "schinese": [
+      "武器"
+    ],
+    "english": [
+      "battles",
+      "best fighting",
+      "fight",
+      "weapon",
+      "battler",
+      "battle royale",
+      "battlefield",
+      "fighting ever",
+      "best combat"
+    ]
+  },
+  "exploration": {
+    "schinese": [
+      "发现"
+    ]
+  },
+  "horror": {
+    "schinese": [
+      "吓人"
+    ],
+    "english": [
+      "scary",
+      "best horror",
+      "great horror",
+      "horror ever"
+    ]
+  },
+  "performance": {
+    "schinese": [
+      "崩溃",
+      "优化",
+      "bug",
+      "卡顿",
+      "闪退"
+    ],
+    "japanese": [
+      "クラッシュ",
+      "重い",
+      "不具合"
+    ],
+    "english": [
+      "fps",
+      "bugs",
+      "buggy",
+      "some bugs",
+      "best fps",
+      "performance",
+      "optimization",
+      "buggy mess",
+      "bugged",
+      "many bugs",
+      "laggy",
+      "little buggy",
+      "lags",
+      "stuttering",
+      "flag",
+      "full bugs",
+      "fps ever"
+    ]
+  },
+  "price_value": {
+    "schinese": [
+      "值得",
+      "不值",
+      "便宜",
+      "性价比"
+    ],
+    "japanese": [
+      "安い"
+    ],
+    "english": [
+      "worth",
+      "price",
+      "well worth",
+      "definitely worth",
+      "cheap",
+      "worth price",
+      "worth every",
+      "worth money",
+      "worth playing",
+      "totally worth",
+      "good price",
+      "worth play",
+      "worth time",
+      "great price",
+      "expensive",
+      "worth buying",
+      "absolutely worth",
+      "good worth",
+      "worth full",
+      "great worth",
+      "worth sale",
+      "still worth",
+      "short worth",
+      "cheaper",
+      "worth getting",
+      "great value",
+      "overpriced",
+      "priced",
+      "sale worth",
+      "cheap price",
+      "worth bucks",
+      "amazing worth",
+      "worth picking"
+    ]
+  },
+  "music": {
+    "english": [
+      "soundtrack",
+      "nostalgia",
+      "nostalgic",
+      "post",
+      "great soundtrack",
+      "said post",
+      "post review",
+      "good music",
+      "lost",
+      "amazing soundtrack",
+      "most beautiful",
+      "love music",
+      "soundtracks",
+      "than most",
+      "cost",
+      "most boring",
+      "good soundtrack",
+      "best most",
+      "most underrated",
+      "relaxing music",
+      "most enjoyable",
+      "postal",
+      "awesome music",
+      "most ever",
+      "most played",
+      "nice soundtrack",
+      "awesome soundtrack",
+      "most relaxing",
+      "music amazing",
+      "most amazing",
+      "soundtrack amazing",
+      "almost years",
+      "almost like",
+      "most favorite",
+      "ghosts",
+      "soundtrack good",
+      "most realistic",
+      "costs",
+      "music awesome"
+    ]
+  },
+  "art_visual": {
+    "schinese": [
+      "画风",
+      "建模"
+    ],
+    "english": [
+      "great graphics",
+      "love style",
+      "best part",
+      "love graphics",
+      "best visual",
+      "earth",
+      "better graphics",
+      "kart",
+      "graphics gameplay",
+      "cute graphics",
+      "style gameplay",
+      "part where",
+      "cute style",
+      "awesome graphics",
+      "arcade style",
+      "good visual",
+      "nice style",
+      "start playing",
+      "favorite part",
+      "great start",
+      "play style",
+      "slow start",
+      "some parts",
+      "artist",
+      "good style",
+      "good start"
+    ]
+  },
+  "replayability": {
+    "schinese": [
+      "耐玩"
+    ],
+    "english": [
+      "content",
+      "replayability",
+      "more content",
+      "replayable",
+      "lots content",
+      "much content",
+      "replay-ability",
+      "lots replayability"
+    ]
+  },
+  "controls": {
+    "schinese": [
+      "操作",
+      "手感",
+      "控制",
+      "按键"
+    ],
+    "english": [
+      "controls",
+      "controller",
+      "control",
+      "controller support",
+      "terrible controls",
+      "good controls",
+      "controls terrible"
+    ]
+  },
+  "co_op": {
+    "schinese": [
+      "联机",
+      "多人",
+      "合作"
+    ],
+    "japanese": [
+      "co-op"
+    ],
+    "english": [
+      "co-op",
+      "multiplayer",
+      "coop",
+      "couch",
+      "great co-op",
+      "couch co-op",
+      "best co-op",
+      "local co-op",
+      "great coop",
+      "play co-op",
+      "great multiplayer",
+      "online multiplayer",
+      "best multiplayer",
+      "good co-op",
+      "teamwork",
+      "co-op play",
+      "local multiplayer"
+    ]
+  },
+  "atmosphere": {
+    "english": [
+      "vibes"
+    ]
+  },
+  "difficulty": {
+    "schinese": [
+      "难度",
+      "简单",
+      "困难",
+      "高难度"
+    ],
+    "japanese": [
+      "難しい"
+    ],
+    "english": [
+      "easy",
+      "challenging",
+      "hard",
+      "difficult",
+      "easy learn",
+      "easy play",
+      "easy pick",
+      "harder",
+      "hard master",
+      "pretty easy",
+      "easy understand",
+      "simple easy",
+      "easy achievements",
+      "hardest",
+      "easy into",
+      "learn hard",
+      "great easy",
+      "good easy",
+      "pretty hard",
+      "quite challenging",
+      "super easy",
+      "hard play",
+      "great challenging",
+      "harder than",
+      "more challenging",
+      "little hard",
+      "simple challenging",
+      "short easy",
+      "challenging enough",
+      "good hard",
+      "little easy",
+      "pretty challenging",
+      "nice easy",
+      "play hard",
+      "great hard",
+      "good challenging",
+      "fairly easy",
+      "hard good",
+      "kinda hard",
+      "easy mode",
+      "difficulty curve"
+    ]
+  }
+}

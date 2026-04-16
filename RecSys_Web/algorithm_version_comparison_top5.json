@@ -1,0 +1,421 @@
+{
+  "generated_at": "2026-04-01 21:41:58",
+  "topk": 5,
+  "domains": [
+    {
+      "domain": "game",
+      "topk": 5,
+      "versions": [
+        {
+          "version": "v1_content",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\region_recommendations_v1.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 264120,
+          "sources": 4402,
+          "recommended_items": 109,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.323925
+        },
+        {
+          "version": "v2_content_norm",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\region_recommendations_v2.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 233220,
+          "sources": 3887,
+          "recommended_items": 3861,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.562382
+        },
+        {
+          "version": "v3_content_plus_tags",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\region_recommendations_v3.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 233205,
+          "sources": 3887,
+          "recommended_items": 3885,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.714311
+        },
+        {
+          "version": "v4_content_semantic",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\region_recommendations_v4.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 262695,
+          "sources": 4385,
+          "recommended_items": 4371,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.705951
+        },
+        {
+          "version": "v1_nlp",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\region_recommendations_nlp_v1.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 263100,
+          "sources": 4385,
+          "recommended_items": 4381,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.719882
+        },
+        {
+          "version": "v3",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\3. Game\\region_recommendations_nlp_v3.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 263100,
+          "sources": 4385,
+          "recommended_items": 4380,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.721217
+        },
+        {
+          "version": "v4_guardrail",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\3. Game\\region_recommendations_nlp_v4_guardrail.csv",
+          "rank_col": "rank",
+          "score_col": "guardrail_score",
+          "rows": 263100,
+          "sources": 4385,
+          "recommended_items": 4380,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.712734
+        },
+        {
+          "version": "v5_filtered",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\3. Game\\region_recommendations_nlp_v5_filtered.csv",
+          "rank_col": "rank",
+          "score_col": "guardrail_score",
+          "rows": 262834,
+          "sources": 4385,
+          "recommended_items": 4380,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.713038
+        }
+      ],
+      "pairwise": [
+        {
+          "from": "v1_content",
+          "to": "v2_content_norm",
+          "shared_queries": 11661,
+          "overlap_at_k": 0.0017,
+          "jaccard_at_k": 0.0009,
+          "position_match_ratio": 0.0004
+        },
+        {
+          "from": "v2_content_norm",
+          "to": "v3_content_plus_tags",
+          "shared_queries": 11661,
+          "overlap_at_k": 0.1603,
+          "jaccard_at_k": 0.1059,
+          "position_match_ratio": 0.0612
+        },
+        {
+          "from": "v3_content_plus_tags",
+          "to": "v4_content_semantic",
+          "shared_queries": 11661,
+          "overlap_at_k": 0.493,
+          "jaccard_at_k": 0.3912,
+          "position_match_ratio": 0.2426
+        },
+        {
+          "from": "v4_content_semantic",
+          "to": "v1_nlp",
+          "shared_queries": 13155,
+          "overlap_at_k": 0.1117,
+          "jaccard_at_k": 0.0715,
+          "position_match_ratio": 0.0401
+        },
+        {
+          "from": "v1_nlp",
+          "to": "v3",
+          "shared_queries": 13155,
+          "overlap_at_k": 0.8752,
+          "jaccard_at_k": 0.8034,
+          "position_match_ratio": 0.6095
+        },
+        {
+          "from": "v3",
+          "to": "v4_guardrail",
+          "shared_queries": 13155,
+          "overlap_at_k": 0.8028,
+          "jaccard_at_k": 0.7044,
+          "position_match_ratio": 0.5552
+        },
+        {
+          "from": "v4_guardrail",
+          "to": "v5_filtered",
+          "shared_queries": 13155,
+          "overlap_at_k": 1.0,
+          "jaccard_at_k": 1.0,
+          "position_match_ratio": 1.0
+        }
+      ],
+      "baseline_vs_latest": {
+        "from": "v1_content",
+        "to": "v5_filtered",
+        "shared_queries": 13155,
+        "overlap_at_k": 0.0029,
+        "jaccard_at_k": 0.0016,
+        "position_match_ratio": 0.0008
+      }
+    },
+    {
+      "domain": "anime",
+      "topk": 5,
+      "versions": [
+        {
+          "version": "v4",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\1. Anime\\anime_recommendations_v4.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 209387,
+          "sources": 5798,
+          "recommended_items": 5802,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.542092
+        },
+        {
+          "version": "v5_structured",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\1. Anime\\anime_recommendations_v5_structured.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 209387,
+          "sources": 5798,
+          "recommended_items": 5802,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.542092
+        },
+        {
+          "version": "v6_metadata",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\1. Anime\\anime_recommendations_v6_metadata.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 209387,
+          "sources": 5798,
+          "recommended_items": 5802,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.542092
+        },
+        {
+          "version": "v7_taxonomy",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\1. Anime\\anime_recommendations_v7_taxonomy.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 209387,
+          "sources": 5798,
+          "recommended_items": 5802,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.542092
+        },
+        {
+          "version": "v8_filtered",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\1. Anime\\anime_recommendations_v8_filtered.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 208833,
+          "sources": 5798,
+          "recommended_items": 5802,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.54177
+        }
+      ],
+      "pairwise": [
+        {
+          "from": "v4",
+          "to": "v5_structured",
+          "shared_queries": 14043,
+          "overlap_at_k": 0.7813,
+          "jaccard_at_k": 0.6745,
+          "position_match_ratio": 0.4526
+        },
+        {
+          "from": "v5_structured",
+          "to": "v6_metadata",
+          "shared_queries": 14043,
+          "overlap_at_k": 0.9007,
+          "jaccard_at_k": 0.8416,
+          "position_match_ratio": 0.6466
+        },
+        {
+          "from": "v6_metadata",
+          "to": "v7_taxonomy",
+          "shared_queries": 14043,
+          "overlap_at_k": 0.8857,
+          "jaccard_at_k": 0.82,
+          "position_match_ratio": 0.6276
+        },
+        {
+          "from": "v7_taxonomy",
+          "to": "v8_filtered",
+          "shared_queries": 14043,
+          "overlap_at_k": 0.9979,
+          "jaccard_at_k": 0.9992,
+          "position_match_ratio": 0.9988
+        }
+      ],
+      "baseline_vs_latest": {
+        "from": "v4",
+        "to": "v8_filtered",
+        "shared_queries": 14043,
+        "overlap_at_k": 0.7299,
+        "jaccard_at_k": 0.6068,
+        "position_match_ratio": 0.369
+      }
+    },
+    {
+      "domain": "manga",
+      "topk": 5,
+      "versions": [
+        {
+          "version": "v1",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\2. Comic\\manga_recommendations_v1.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 155175,
+          "sources": 4501,
+          "recommended_items": 4779,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.574549
+        },
+        {
+          "version": "v2",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\2. Comic\\manga_recommendations_v2.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 155175,
+          "sources": 4501,
+          "recommended_items": 4779,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.579078
+        },
+        {
+          "version": "v3_clean",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\2. Comic\\manga_recommendations_v3_clean.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 155175,
+          "sources": 4501,
+          "recommended_items": 4779,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.579078
+        },
+        {
+          "version": "v4_filtered",
+          "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\2. Comic\\manga_recommendations_v4_filtered.csv",
+          "rank_col": "rank",
+          "score_col": "final_score",
+          "rows": 154107,
+          "sources": 4501,
+          "recommended_items": 4774,
+          "regions": [
+            "cn",
+            "en",
+            "jp"
+          ],
+          "avg_score": 0.579795
+        }
+      ],
+      "pairwise": [
+        {
+          "from": "v1",
+          "to": "v2",
+          "shared_queries": 10345,
+          "overlap_at_k": 0.7709,
+          "jaccard_at_k": 0.6579,
+          "position_match_ratio": 0.4017
+        },
+        {
+          "from": "v2",
+          "to": "v3_clean",
+          "shared_queries": 10345,
+          "overlap_at_k": 0.8313,
+          "jaccard_at_k": 0.7378,
+          "position_match_ratio": 0.4926
+        },
+        {
+          "from": "v3_clean",
+          "to": "v4_filtered",
+          "shared_queries": 10345,
+          "overlap_at_k": 0.9981,
+          "jaccard_at_k": 0.9971,
+          "position_match_ratio": 0.997
+        }
+      ],
+      "baseline_vs_latest": {
+        "from": "v1",
+        "to": "v4_filtered",
+        "shared_queries": 10345,
+        "overlap_at_k": 0.6543,
+        "jaccard_at_k": 0.5202,
+        "position_match_ratio": 0.2891
+      }
+    }
+  ]
+}

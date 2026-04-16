@@ -1,0 +1,333 @@
+{
+  "generated_at": "2026-04-11 20:11:34",
+  "device": "cuda",
+  "sampling_note": "模型对比采用 5 次随机 70/30 切分重复实验并汇总均值±标准差；混合算法消融基于手工评测表与 v4/v5 候选文件全量计算。",
+  "evaluation_protocol": {
+    "repeat_count": 5,
+    "train_ratio": 0.7,
+    "test_ratio": 0.3,
+    "seed_start": 42,
+    "seed_step": 1,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "aggregate": "mean±std"
+  },
+  "sample": {
+    "sample_users": 30000,
+    "sample_items": 4401,
+    "sample_interactions": 255714,
+    "train_interactions": 178999,
+    "test_interactions": 76333,
+    "sample_interactions_min": 253822,
+    "sample_interactions_max": 259077,
+    "train_interactions_min": 177675,
+    "train_interactions_max": 181353,
+    "test_interactions_min": 75740,
+    "test_interactions_max": 77364,
+    "min_interactions_per_user": 4,
+    "sampling_seed": 42,
+    "sampling_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "repeat_count": 5,
+    "test_size": 0.3
+  },
+  "benchmark_runs": [
+    {
+      "run": 1,
+      "seed": 42,
+      "sample": {
+        "sample_users": 30000,
+        "sample_items": 4400,
+        "sample_interactions": 259077,
+        "train_interactions": 181353,
+        "test_interactions": 77364,
+        "min_interactions_per_user": 4,
+        "sampling_seed": 42,
+        "test_size": 0.3
+      },
+      "model_benchmarks": {
+        "SVD": {
+          "rmse": 1.178583955285353,
+          "mae": 0.8501335978507996,
+          "runtime_sec": 0.44,
+          "components": 64
+        },
+        "LightGCN": {
+          "rmse": 3.230133295059204,
+          "mae": 2.9766557216644287,
+          "epoch": 1,
+          "runtime_sec": 0.94
+        },
+        "FeatureGCN": {
+          "rmse": 2.547921657562256,
+          "mae": 2.2193381786346436,
+          "epoch": 5,
+          "runtime_sec": 0.51
+        }
+      }
+    },
+    {
+      "run": 2,
+      "seed": 43,
+      "sample": {
+        "sample_users": 30000,
+        "sample_items": 4400,
+        "sample_interactions": 254036,
+        "train_interactions": 177825,
+        "test_interactions": 75740,
+        "min_interactions_per_user": 4,
+        "sampling_seed": 43,
+        "test_size": 0.3
+      },
+      "model_benchmarks": {
+        "SVD": {
+          "rmse": 1.189478781537744,
+          "mae": 0.8611805438995361,
+          "runtime_sec": 0.41,
+          "components": 64
+        },
+        "LightGCN": {
+          "rmse": 3.2205445766448975,
+          "mae": 2.9659690856933594,
+          "epoch": 1,
+          "runtime_sec": 0.36
+        },
+        "FeatureGCN": {
+          "rmse": 1.9290765523910522,
+          "mae": 1.584843635559082,
+          "epoch": 7,
+          "runtime_sec": 0.35
+        }
+      }
+    },
+    {
+      "run": 3,
+      "seed": 44,
+      "sample": {
+        "sample_users": 30000,
+        "sample_items": 4402,
+        "sample_interactions": 253822,
+        "train_interactions": 177675,
+        "test_interactions": 75782,
+        "min_interactions_per_user": 4,
+        "sampling_seed": 44,
+        "test_size": 0.3
+      },
+      "model_benchmarks": {
+        "SVD": {
+          "rmse": 1.1884133691216128,
+          "mae": 0.8601261377334595,
+          "runtime_sec": 0.48,
+          "components": 64
+        },
+        "LightGCN": {
+          "rmse": 3.226572036743164,
+          "mae": 2.975172281265259,
+          "epoch": 1,
+          "runtime_sec": 0.35
+        },
+        "FeatureGCN": {
+          "rmse": 1.9958163499832153,
+          "mae": 1.6499592065811157,
+          "epoch": 6,
+          "runtime_sec": 0.35
+        }
+      }
+    },
+    {
+      "run": 4,
+      "seed": 45,
+      "sample": {
+        "sample_users": 30000,
+        "sample_items": 4401,
+        "sample_interactions": 256794,
+        "train_interactions": 179755,
+        "test_interactions": 76645,
+        "min_interactions_per_user": 4,
+        "sampling_seed": 45,
+        "test_size": 0.3
+      },
+      "model_benchmarks": {
+        "SVD": {
+          "rmse": 1.184502029652304,
+          "mae": 0.8533374071121216,
+          "runtime_sec": 0.41,
+          "components": 64
+        },
+        "LightGCN": {
+          "rmse": 3.218228816986084,
+          "mae": 2.96260666847229,
+          "epoch": 1,
+          "runtime_sec": 0.36
+        },
+        "FeatureGCN": {
+          "rmse": 2.686990261077881,
+          "mae": 2.3691327571868896,
+          "epoch": 4,
+          "runtime_sec": 0.36
+        }
+      }
+    },
+    {
+      "run": 5,
+      "seed": 46,
+      "sample": {
+        "sample_users": 30000,
+        "sample_items": 4400,
+        "sample_interactions": 254840,
+        "train_interactions": 178388,
+        "test_interactions": 76134,
+        "min_interactions_per_user": 4,
+        "sampling_seed": 46,
+        "test_size": 0.3
+      },
+      "model_benchmarks": {
+        "SVD": {
+          "rmse": 1.192387211422066,
+          "mae": 0.8643088340759277,
+          "runtime_sec": 0.41,
+          "components": 64
+        },
+        "LightGCN": {
+          "rmse": 3.2162363529205322,
+          "mae": 2.961777925491333,
+          "epoch": 1,
+          "runtime_sec": 0.35
+        },
+        "FeatureGCN": {
+          "rmse": 2.0290043354034424,
+          "mae": 1.6875874996185303,
+          "epoch": 5,
+          "runtime_sec": 0.35
+        }
+      }
+    }
+  ],
+  "model_benchmarks": {
+    "SVD": {
+      "rmse": 1.186673069403816,
+      "rmse_std": 0.005331492837731444,
+      "mae": 0.8578173041343689,
+      "mae_std": 0.00587134726597205,
+      "runtime_sec": 0.43,
+      "runtime_sec_std": 0.03082207001484489,
+      "runs": 5,
+      "components": 64
+    },
+    "LightGCN": {
+      "rmse": 3.222343015670776,
+      "rmse_std": 0.0058314967176662565,
+      "mae": 2.968436336517334,
+      "mae_std": 0.007023852884606112,
+      "runtime_sec": 0.472,
+      "runtime_sec_std": 0.26166772823563855,
+      "runs": 5,
+      "best_epoch_mean": 1.0,
+      "best_epoch_std": 0.0
+    },
+    "FeatureGCN": {
+      "rmse": 2.2377618312835694,
+      "rmse_std": 0.3519265581713889,
+      "mae": 1.9021722555160523,
+      "mae_std": 0.3636625583796053,
+      "runtime_sec": 0.384,
+      "runtime_sec_std": 0.07056911505750942,
+      "runs": 5,
+      "best_epoch_mean": 5.4,
+      "best_epoch_std": 1.140175425099138
+    }
+  },
+  "model_highlights": {
+    "lightgcn_vs_svd_rmse_gain_pct": -171.54429461264172,
+    "featuregcn_vs_lightgcn_rmse_gain_pct": 30.554822363697127,
+    "featuregcn_vs_svd_rmse_gain_pct": -88.57441775499466,
+    "featuregcn_vs_lightgcn_mae_gain_pct": 35.92005891735773
+  },
+  "hybrid_ablation": {
+    "manual_rows": 180,
+    "human_labels_available": 0,
+    "methods": {
+      "meta_only": {
+        "avg_struct_overlap_top10": 0.6135996033979475,
+        "avg_genre_overlap_top10": 0.46495019778791336,
+        "avg_category_overlap_top10": 0.4945927335385785,
+        "cross_topic_ratio_top10": 0.00011402508551881414,
+        "avg_meta_norm_top10": 0.5034797418228136,
+        "avg_nlp_norm_top10": 0.8190770259965838,
+        "queries": 13155
+      },
+      "nlp_only": {
+        "avg_struct_overlap_top10": 0.6147074817331812,
+        "avg_genre_overlap_top10": 0.4663542282174078,
+        "avg_category_overlap_top10": 0.49850729306727476,
+        "cross_topic_ratio_top10": 0.001467122767008742,
+        "avg_meta_norm_top10": 0.23733111078755587,
+        "avg_nlp_norm_top10": 0.922867941646134,
+        "queries": 13155
+      },
+      "hybrid_v3": {
+        "avg_struct_overlap_top10": 0.6214353966856708,
+        "avg_genre_overlap_top10": 0.4759426823261118,
+        "avg_category_overlap_top10": 0.4995378892284303,
+        "cross_topic_ratio_top10": 0.0007373622196883314,
+        "avg_meta_norm_top10": 0.44206361850018544,
+        "avg_nlp_norm_top10": 0.8703898810663001,
+        "queries": 13155
+      },
+      "guardrail_v4": {
+        "avg_struct_overlap_top10": 0.6247987880121626,
+        "avg_genre_overlap_top10": 0.48629909479285444,
+        "avg_category_overlap_top10": 0.501451816541239,
+        "cross_topic_ratio_top10": 7.601672367920943e-06,
+        "avg_meta_norm_top10": 0.48425031225300447,
+        "avg_nlp_norm_top10": 0.8384131791856136,
+        "queries": 13155
+      },
+      "current_filtered_v5": {
+        "avg_struct_overlap_top10": 0.6247987880121626,
+        "avg_genre_overlap_top10": 0.48629909479285444,
+        "avg_category_overlap_top10": 0.501451816541239,
+        "cross_topic_ratio_top10": 0.0,
+        "avg_meta_norm_top10": 0.4842508385211122,
+        "avg_nlp_norm_top10": 0.8384118117685361,
+        "queries": 13155
+      }
+    },
+    "highlights": {
+      "vs_meta_struct_gain_pct": 1.8251616448571775,
+      "vs_meta_genre_gain_pct": 4.5916524192295025,
+      "vs_nlp_cross_topic_drop_pct": 100.0,
+      "guardrail_vs_v3_cross_topic_drop_pct": 98.96907216494844,
+      "current_vs_v3_cross_topic_drop_pct": 100.0,
+      "guardrail_vs_v3_struct_gain_pct": 0.5412294414560059
+    }
+  },
+  "midterm_alignment": [
+    {
+      "title": "多模型对比（SVD / LightGCN / FeatureGCN）",
+      "status": "已跑通采样实验并输出 RMSE/MAE。"
+    },
+    {
+      "title": "混合算法对单一算法收益",
+      "status": "已基于 v4/v5 候选文件计算结构一致率、类型重合度与跨题材风险；待人工评分补齐后可再补 Precision@10 / NDCG@10。"
+    },
+    {
+      "title": "KGAT",
+      "status": "当前仓库仍缺知识图谱构建与 KGAT 训练脚本，可作为后续扩展项。"
+    },
+    {
+      "title": "新闻推送与论坛联动",
+      "status": "已落成门户接口与前端入口，新闻源支持 RSS/WordPress/HTML 多级回退。"
+    }
+  ]
+}

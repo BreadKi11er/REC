@@ -1,0 +1,52 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build / cache
+.tmp/
+.pytest_cache/
+.mypy_cache/
+coverage/
+htmlcov/
+RecSys_Web/frontend/node_modules/
+RecSys_Web/frontend/dist/
+RecSys_Web/frontend/.tmp/
+
+# Logs
+*.log
+
+# Large data (default block)
+*.csv
+*.jsonl
+*.sqlite3
+*.db
+*.parquet
+*.npy
+*.npz
+*.pkl
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+*.xlsx
+*.xls
+
+# Keep lightweight config json files only
+# (If you need large json datasets, use Git LFS and remove this block selectively)
+/game_wordcloud_data.json
+/3. Game/games.json
+/RecSys_Web/game_wordcloud_data.json

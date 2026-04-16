@@ -1,0 +1,13 @@
+{
+  "session_id": "ecFtzLxrGQE",
+  "saved_at": "2026-04-07T11:03:34.580984+00:00",
+  "payload": {
+    "messages": [
+      {
+        "content": "hello",
+        "role": "user"
+      }
+    ],
+    "recommendations": []
+  }
+}

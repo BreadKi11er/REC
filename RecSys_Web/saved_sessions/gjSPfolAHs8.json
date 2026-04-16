@@ -1,0 +1,13 @@
+{
+  "session_id": "gjSPfolAHs8",
+  "saved_at": "2026-04-06T08:55:46.940836+00:00",
+  "payload": {
+    "cards": [],
+    "messages": [
+      {
+        "content": "test",
+        "role": "user"
+      }
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "art_visual": {
+    "english": [
+      "artwork",
+      "cartoon",
+      "graphics",
+      "visual"
+    ],
+    "schinese": [
+      "建模",
+      "画面",
+      "画风"
+    ],
+    "japanese": [
+      "グラフィック"
+    ]
+  },
+  "atmosphere": {
+    "english": [
+      "vibe",
+      "vibes"
+    ],
+    "japanese": [
+      "雰囲気"
+    ]
+  },
+  "co_op": {
+    "english": [
+      "co-op",
+      "coop",
+      "couch co-op",
+      "local co-op",
+      "local multiplayer",
+      "multiplayer",
+      "online multiplayer",
+      "teamwork"
+    ],
+    "japanese": [
+      "co-op",
+      "multiplayer",
+      "マルチプレイ",
+      "協力"
+    ],
+    "schinese": [
+      "合作",
+      "多人",
+      "联机"
+    ]
+  },
+  "combat": {
+    "english": [
+      "battle",
+      "battle royale",
+      "battles",
+      "combat",
+      "fight",
+      "fighting",
+      "weapon",
+      "weapons"
+    ],
+    "schinese": [
+      "战斗",
+      "武器"
+    ],
+    "japanese": [
+      "アクション",
+      "戦闘"
+    ]
+  },
+  "controls": {
+    "english": [
+      "control",
+      "controller",
+      "controller support",
+      "controls"
+    ],
+    "schinese": [
+      "手感",
+      "按键",
+      "控制",
+      "操作"
+    ],
+    "japanese": [
+      "controller",
+      "操作",
+      "操作性"
+    ]
+  },
+  "difficulty": {
+    "english": [
+      "challenging",
+      "difficult",
+      "difficulty",
+      "difficulty curve",
+      "easy",
+      "easy mode",
+      "hard",
+      "harder",
+      "hardest"
+    ],
+    "japanese": [
+      "easy",
+      "hard",
+      "簡単",
+      "難しい"
+    ],
+    "schinese": [
+      "困难",
+      "简单",
+      "难度",
+      "高难度"
+    ]
+  },
+  "horror": {
+    "english": [
+      "horror",
+      "scary"
+    ],
+    "schinese": [
+      "吓人",
+      "恐怖"
+    ],
+    "japanese": [
+      "怖い"
+    ]
+  },
+  "music": {
+    "english": [
+      "music",
+      "soundtrack",
+      "soundtracks"
+    ],
+    "japanese": [
+      "bgm",
+      "soundtrack",
+      "音楽"
+    ],
+    "schinese": [
+      "bgm",
+      "音乐"
+    ]
+  },
+  "performance": {
+    "english": [
+      "bugged",
+      "buggy",
+      "bugs",
+      "fps",
+      "laggy",
+      "optimization",
+      "performance",
+      "stuttering"
+    ],
+    "japanese": [
+      "bug",
+      "fps",
+      "クラッシュ",
+      "不具合",
+      "最適化",
+      "重い"
+    ],
+    "schinese": [
+      "bug",
+      "优化",
+      "卡顿",
+      "崩溃",
+      "闪退"
+    ]
+  },
+  "price_value": {
+    "english": [
+      "cheap",
+      "expensive",
+      "overpriced",
+      "price",
+      "sale",
+      "value",
+      "worth"
+    ],
+    "japanese": [
+      "コスパ",
+      "安い",
+      "高い"
+    ],
+    "schinese": [
+      "不值",
+      "便宜",
+      "值得",
+      "性价比"
+    ]
+  },
+  "replayability": {
+    "english": [
+      "content",
+      "replayability",
+      "replayable"
+    ],
+    "schinese": [
+      "耐玩"
+    ],
+    "japanese": [
+      "やりこみ"
+    ]
+  },
+  "story": {
+    "english": [
+      "character",
+      "character development",
+      "characters",
+      "dialogue",
+      "plot",
+      "story",
+      "storyline",
+      "writing"
+    ],
+    "schinese": [
+      "剧情",
+      "故事"
+    ],
+    "japanese": [
+      "ストーリー",
+      "物語"
+    ]
+  },
+  "exploration": {
+    "schinese": [
+      "发现"
+    ],
+    "english": [
+      "discover"
+    ]
+  }
+}

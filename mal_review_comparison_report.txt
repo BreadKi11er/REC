@@ -1,0 +1,71 @@
+========== MAL 评论文件比较报告 ==========
+
+[rich]
+文件路径: mal_anime_reviews.csv
+原始行数: 201,944
+非空评论数: 201,943
+动画覆盖数: 5,501
+唯一评论ID数: 201,935
+唯一用户数: 72,921
+平均评论长度: 2526.23
+中位评论长度: 1707.00
+P90评论长度: 5299.00
+每部动画平均评论数: 36.71
+重复 review_id 数: 9
+重复 (动画-用户-文本) 数: 9
+score 非空率: 1.0000
+tags 非空率: 1.0000
+自动质量评分: 6.8920
+额外字段非空率：
+  - votes_overall: 1.0000
+  - reaction_nice: 1.0000
+  - reaction_love_it: 1.0000
+  - reaction_funny: 1.0000
+  - reaction_confusing: 1.0000
+  - reaction_informative: 1.0000
+  - reaction_well_written: 1.0000
+  - reaction_creative: 1.0000
+  - episodes_watched: 0.0000
+  - type: 1.0000
+
+[simple]
+文件路径: mal_reviews_anime.csv
+原始行数: 191,057
+非空评论数: 190,981
+动画覆盖数: 5,663
+唯一评论ID数: 191,016
+唯一用户数: 70,004
+平均评论长度: 2531.12
+中位评论长度: 1717.00
+P90评论长度: 5329.00
+每部动画平均评论数: 33.74
+重复 review_id 数: 41
+重复 (动画-用户-文本) 数: 38
+score 非空率: 0.9995
+tags 非空率: 0.9998
+自动质量评分: 6.7419
+额外字段非空率：
+  - votes_overall: N/A
+  - reaction_nice: N/A
+  - reaction_love_it: N/A
+  - reaction_funny: N/A
+  - reaction_confusing: N/A
+  - reaction_informative: N/A
+  - reaction_well_written: N/A
+  - reaction_creative: N/A
+  - episodes_watched: N/A
+  - type: N/A
+
+[重叠情况]
+review_id_overlap_count: 186,996
+review_id_jaccard: 0.9079
+content_hash_overlap_count: 186,511
+content_hash_jaccard: 0.9058
+mal_id_overlap_count: 5,501
+mal_id_jaccard: 0.9714
+
+[建议]
+推荐使用版本: rich
+- rich 版有效评论数没有明显更差
+- rich 版覆盖动画数没有明显更差
+- rich 版自动质量评分更高

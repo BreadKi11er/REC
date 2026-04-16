@@ -1,0 +1,15 @@
+{
+  "session_id": "g7x91PvyoGc",
+  "saved_at": "2026-04-01T16:01:09.831669+00:00",
+  "payload": {
+    "assistantMessages": [
+      {
+        "role": "user",
+        "text": "??"
+      }
+    ],
+    "assistantMode": "rule",
+    "currentTab": "home",
+    "recommendations": []
+  }
+}

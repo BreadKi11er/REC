@@ -1,0 +1,27 @@
+[
+  {
+    "file": "E:\\【资料】\\毕设\\Main\\pythonProject\\3. Game\\region_recommendations_nlp_v5_filtered.csv   ",
+    "json": "E:\\【资料】\\毕设\\Main\\pythonProject\\3. Game\\csv_digests\\region_recommendations_nlp_v5_filtered.digest.json",
+    "markdown": "E:\\【资料】\\毕设\\Main\\pythonProject\\3. Game\\csv_digests\\region_recommendations_nlp_v5_filtered.digest.md",
+    "recommended_columns": [
+      "rec_app_id",
+      "source_app_id",
+      "rec_game_name",
+      "source_game_name",
+      "region",
+      "region_stat_alignment",
+      "regional_quality",
+      "aspect_sentiment_similarity",
+      "avg_sentiment_alignment",
+      "final_score",
+      "guardrail_score",
+      "mention_similarity",
+      "meta_similarity",
+      "meta_similarity_norm",
+      "nlp_similarity",
+      "nlp_similarity_norm",
+      "popularity_score",
+      "rank"
+    ]
+  }
+]

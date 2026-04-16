@@ -1,0 +1,11 @@
+{
+  "session_id": "sUF36TpSRh8",
+  "saved_at": "2026-03-23T09:03:50.093578+00:00",
+  "payload": {
+    "foo": "bar",
+    "messages": [
+      1,
+      2
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "session_id": "ooysHOurQ4I",
+  "saved_at": "2026-03-27T06:32:56.672194+00:00",
+  "payload": {
+    "currentTab": "home",
+    "contentType": "anime",
+    "personalType": "game",
+    "searchKeyword": "",
+    "assistantMessages": [],
+    "selected": {
+      "gameDetail": null,
+      "animeDetail": null,
+      "mangaDetail": null
+    }
+  }
+}

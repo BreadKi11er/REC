@@ -1,0 +1,465 @@
+import os
+import re
+import json
+import numpy as np
+import pandas as pd
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import linear_kernel
+from sklearn.preprocessing import MinMaxScaler
+
+
+# =========================
+# 1. 路径
+# =========================
+SCORE_PATH = r"anime_score_profile.csv"
+REVIEW_PROFILE_PATH = r"anime_region_review_profile.csv"
+CREATOR_PROFILE_PATH = r"anime_creator_profile.csv"
+OUTPUT_PATH = r"anime_recommendations_v1.csv"
+
+TOPK_CANDIDATES = 150
+TOPK_FINAL = 20
+
+ASPECTS = [
+    "story",
+    "character",
+    "art",
+    "voice",
+    "music",
+    "pacing",
+    "ending",
+    "emotion",
+    "comedy",
+    "action",
+    "romance",
+    "adaptation",
+    "production",
+    "watchability",
+    "worldbuilding"
+]
+
+
+def normalize_id_value(x):
+    if pd.isna(x):
+        return ""
+    return str(x).strip().replace(".0", "").split(".")[0]
+
+
+def normalize_id_series(series: pd.Series) -> pd.Series:
+    return (
+        series.astype(str)
+        .str.strip()
+        .str.replace(".0", "", regex=False)
+        .str.split(".")
+        .str[0]
+    )
+
+
+def clean_text(x):
+    if pd.isna(x):
+        return ""
+    x = str(x)
+    x = re.sub(r"<[^>]+>", " ", x)
+    x = re.sub(r"[\r\n\t]+", " ", x)
+    x = re.sub(r"\s+", " ", x).strip().lower()
+    return x
+
+
+def safe_series(df: pd.DataFrame, col: str, fill_value=0.0):
+    if col in df.columns:
+        return df[col].fillna(fill_value)
+    return pd.Series([fill_value] * len(df), index=df.index)
+
+
+def scale_column(s: pd.Series) -> pd.Series:
+    vals = s.fillna(0).values.reshape(-1, 1)
+    scaler = MinMaxScaler()
+    return pd.Series(scaler.fit_transform(vals).reshape(-1), index=s.index)
+
+
+def cosine_sim(a, b):
+    a = np.asarray(a, dtype=np.float32)
+    b = np.asarray(b, dtype=np.float32)
+    denom = (np.linalg.norm(a) * np.linalg.norm(b))
+    if denom == 0:
+        return 0.0
+    return float(np.dot(a, b) / denom)
+
+
+def weighted_mean(values, weights):
+    values = np.asarray(values, dtype=np.float32)
+    weights = np.asarray(weights, dtype=np.float32)
+    if weights.sum() == 0:
+        return float(values.mean()) if len(values) > 0 else 0.0
+    return float(np.average(values, weights=weights))
+
+
+def aggregate_region_review_profile(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    anime_region_review_profile.csv 里有 site 维度，这里先按 anime_uid + region 聚合成统一地区画像。
+    聚合策略：
+    - 比例/情感类：按 review_count 加权平均
+    - 计数类：直接求和
+    - json 类：保留空壳或后续不依赖
+    """
+    groups = []
+    count_cols = [c for c in df.columns if c.endswith("_count")]
+    ratio_cols = [c for c in df.columns if c.endswith("_ratio")]
+    avg_sent_cols = [c for c in df.columns if c.endswith("_avg_sentiment")]
+    pos_strength_cols = [c for c in df.columns if c.endswith("_positive_strength")]
+    neg_strength_cols = [c for c in df.columns if c.endswith("_negative_strength")]
+    delta_cols = [c for c in df.columns if c.endswith("_region_delta")]
+
+    base_weighted_cols = [
+        "avg_sentiment_score",
+        "positive_ratio",
+        "neutral_ratio",
+        "negative_ratio",
+        "raw_score_mean",
+        "text_sentiment_mean",
+        "score_sentiment_mean",
+        "reaction_sentiment_mean",
+    ]
+
+    weighted_cols = set(
+        base_weighted_cols +
+        ratio_cols +
+        avg_sent_cols +
+        pos_strength_cols +
+        neg_strength_cols +
+        delta_cols
+    )
+
+    for (anime_uid, region), sub in df.groupby(["anime_uid", "region"], sort=False):
+        row = {
+            "anime_uid": anime_uid,
+            "region": region,
+            "title_display": sub["title_display"].iloc[0] if "title_display" in sub.columns else ""
+        }
+
+        weights = sub["review_count"].fillna(0).values.astype(np.float32)
+
+        # 计数类求和
+        for c in count_cols:
+            row[c] = int(sub[c].fillna(0).sum())
+
+        # 加权平均类
+        for c in weighted_cols:
+            if c in sub.columns:
+                row[c] = weighted_mean(sub[c].fillna(0).values, weights)
+
+        # unique_user_count 直接求和
+        if "unique_user_count" in sub.columns:
+            row["unique_user_count"] = int(sub["unique_user_count"].fillna(0).sum())
+
+        # review_count 单独求和
+        row["review_count"] = int(sub["review_count"].fillna(0).sum())
+
+        # 重新校正三比例
+        total = row["review_count"]
+        if total > 0:
+            if all(k in row for k in ["positive_count", "neutral_count", "negative_count"]):
+                row["positive_ratio"] = row["positive_count"] / total
+                row["neutral_ratio"] = row["neutral_count"] / total
+                row["negative_ratio"] = row["negative_count"] / total
+
+        # 简化 top_aspects_json：按 mention_count 排前 8
+        top_aspects = []
+        for aspect in ASPECTS:
+            mc = int(row.get(f"{aspect}_mention_count", 0))
+            if mc > 0:
+                top_aspects.append({
+                    "aspect": aspect,
+                    "mention_count": mc,
+                    "avg_sentiment": round(float(row.get(f"{aspect}_avg_sentiment", 0.0)), 4)
+                })
+        top_aspects = sorted(top_aspects, key=lambda x: x["mention_count"], reverse=True)[:8]
+        row["top_aspects_json"] = json.dumps(top_aspects, ensure_ascii=False)
+
+        aspect_vector = {}
+        mention_vector = {}
+        for aspect in ASPECTS:
+            mr = float(row.get(f"{aspect}_mention_ratio", 0.0))
+            av = float(row.get(f"{aspect}_avg_sentiment", 0.0))
+            if mr > 0:
+                mention_vector[aspect] = round(mr, 4)
+                aspect_vector[aspect] = round(av, 4)
+
+        row["aspect_vector_json"] = json.dumps(aspect_vector, ensure_ascii=False)
+        row["mention_vector_json"] = json.dumps(mention_vector, ensure_ascii=False)
+
+        groups.append(row)
+
+    return pd.DataFrame(groups)
+
+
+def build_review_vector_dict(review_df: pd.DataFrame):
+    """
+    review_dict[(anime_uid, region)] = {
+        mention_vec, sentiment_vec, avg_sentiment_score, positive_ratio, negative_ratio, raw_score_mean, review_count
+    }
+    """
+    review_dict = {}
+    for _, row in review_df.iterrows():
+        anime_uid = str(row["anime_uid"])
+        region = str(row["region"]).lower().strip()
+
+        mention_vec = np.array(
+            [float(row.get(f"{a}_mention_ratio", 0.0)) for a in ASPECTS],
+            dtype=np.float32
+        )
+        sentiment_vec = np.array(
+            [float(row.get(f"{a}_avg_sentiment", 0.0)) for a in ASPECTS],
+            dtype=np.float32
+        )
+
+        review_dict[(anime_uid, region)] = {
+            "mention_vec": mention_vec,
+            "sentiment_vec": sentiment_vec,
+            "avg_sentiment_score": float(row.get("avg_sentiment_score", 0.0)),
+            "positive_ratio": float(row.get("positive_ratio", 0.0)),
+            "negative_ratio": float(row.get("negative_ratio", 0.0)),
+            "raw_score_mean": float(row.get("raw_score_mean", 0.0)),
+            "review_count": int(row.get("review_count", 0)),
+            "top_aspects_json": row.get("top_aspects_json", "[]")
+        }
+    return review_dict
+
+
+def main():
+    print("========== 开始构建 anime_recommendations_v1.csv ==========")
+
+    for p in [SCORE_PATH, REVIEW_PROFILE_PATH, CREATOR_PROFILE_PATH]:
+        if not os.path.exists(p):
+            raise FileNotFoundError(f"找不到文件: {p}")
+
+    score_df = pd.read_csv(SCORE_PATH, low_memory=False)
+    review_df = pd.read_csv(REVIEW_PROFILE_PATH, low_memory=False)
+    creator_df = pd.read_csv(CREATOR_PROFILE_PATH, low_memory=False)
+
+    score_df["anime_uid"] = normalize_id_series(score_df["anime_uid"])
+    review_df["anime_uid"] = normalize_id_series(review_df["anime_uid"])
+    creator_df["anime_uid"] = normalize_id_series(creator_df["anime_uid"])
+    review_df["region"] = review_df["region"].astype(str).str.lower().str.strip()
+
+    # review_profile 先跨 site 聚合
+    review_agg_df = aggregate_region_review_profile(review_df)
+
+    # creator 画像
+    base_df = score_df.merge(
+        creator_df[[
+            "anime_uid", "title_display", "creator_text", "theme_text", "studio_text", "creator_theme_text"
+        ]],
+        on="anime_uid",
+        how="inner",
+        suffixes=("_score", "_creator")
+    )
+
+    if "title_display_score" in base_df.columns and "title_display_creator" in base_df.columns:
+        base_df["title_display"] = base_df["title_display_score"].fillna(base_df["title_display_creator"])
+    elif "title_display_score" in base_df.columns:
+        base_df["title_display"] = base_df["title_display_score"]
+    elif "title_display_creator" in base_df.columns:
+        base_df["title_display"] = base_df["title_display_creator"]
+
+    print(f"评分+创作者合并后条目数: {len(base_df):,}")
+    print(f"地区评论画像条目数(聚合后): {len(review_agg_df):,}")
+
+    # 质量分
+    if "quality_score" not in base_df.columns:
+        raise ValueError("anime_score_profile.csv 缺少 quality_score 列")
+
+    base_df["quality_score_norm"] = scale_column(base_df["quality_score"])
+
+    # 文本相似
+    print("\n构建 theme_text TF-IDF ...")
+    theme_vectorizer = TfidfVectorizer(
+        max_features=12000,
+        stop_words="english",
+        ngram_range=(1, 2),
+        min_df=2,
+        max_df=0.85
+    )
+    theme_matrix = theme_vectorizer.fit_transform(base_df["theme_text"].fillna("").astype(str))
+    theme_sim = linear_kernel(theme_matrix, theme_matrix).astype(np.float32)
+
+    print("构建 creator_text TF-IDF ...")
+    creator_vectorizer = TfidfVectorizer(
+        max_features=12000,
+        stop_words=None,
+        ngram_range=(1, 2),
+        min_df=1,
+        max_df=0.95
+    )
+    creator_matrix = creator_vectorizer.fit_transform(base_df["creator_text"].fillna("").astype(str))
+    creator_sim = linear_kernel(creator_matrix, creator_matrix).astype(np.float32)
+
+    review_dict = build_review_vector_dict(review_agg_df)
+
+    regions = ["cn", "jp", "en"]
+    records = []
+    n = len(base_df)
+
+    print("\n开始逐条目生成三地区推荐...")
+    for i in range(n):
+        if (i + 1) % 300 == 0:
+            print(f"已处理 {i + 1:,} / {n:,}")
+
+        source = base_df.iloc[i]
+        source_uid = source["anime_uid"]
+
+        # 先用题材+创作者做粗召回
+        hybrid_meta_sim = 0.58 * theme_sim[i] + 0.42 * creator_sim[i]
+        hybrid_meta_sim[i] = -1.0
+
+        topn = min(TOPK_CANDIDATES, n - 1)
+        candidate_idx = np.argpartition(hybrid_meta_sim, -topn)[-topn:]
+        candidate_idx = candidate_idx[np.argsort(hybrid_meta_sim[candidate_idx])[::-1]]
+
+        cand_df = base_df.iloc[candidate_idx].copy()
+        cand_df["theme_similarity"] = theme_sim[i, candidate_idx]
+        cand_df["creator_similarity"] = creator_sim[i, candidate_idx]
+        cand_df["hybrid_meta_similarity"] = hybrid_meta_sim[candidate_idx]
+
+        cand_df = cand_df[cand_df["hybrid_meta_similarity"] > 0].copy()
+        if len(cand_df) == 0:
+            continue
+
+        for region in regions:
+            source_key = (source_uid, region)
+            if source_key not in review_dict:
+                continue
+
+            source_review = review_dict[source_key]
+            rows = []
+
+            for _, cand in cand_df.iterrows():
+                rec_uid = cand["anime_uid"]
+                rec_key = (rec_uid, region)
+
+                if rec_key not in review_dict:
+                    mention_sim = 0.0
+                    aspect_sentiment_sim = 0.0
+                    avg_sentiment_align = 0.0
+                    ratio_align = 0.0
+                    raw_score_align = 0.0
+                    review_nlp_similarity = 0.0
+                    region_sentiment_alignment = 0.0
+                else:
+                    rec_review = review_dict[rec_key]
+
+                    mention_sim = cosine_sim(source_review["mention_vec"], rec_review["mention_vec"])
+                    aspect_sentiment_sim = cosine_sim(source_review["sentiment_vec"], rec_review["sentiment_vec"])
+
+                    avg_sentiment_align = 1.0 - abs(
+                        source_review["avg_sentiment_score"] - rec_review["avg_sentiment_score"]
+                    )
+                    avg_sentiment_align = float(np.clip(avg_sentiment_align, 0.0, 1.0))
+
+                    pos_align = 1.0 - abs(source_review["positive_ratio"] - rec_review["positive_ratio"])
+                    neg_align = 1.0 - abs(source_review["negative_ratio"] - rec_review["negative_ratio"])
+                    ratio_align = float(np.clip((pos_align + neg_align) / 2.0, 0.0, 1.0))
+
+                    # raw_score_mean 动画站点评分语义，对齐时先裁到 [0,10] 再归一
+                    s_raw = np.clip(source_review["raw_score_mean"], 0, 10)
+                    r_raw = np.clip(rec_review["raw_score_mean"], 0, 10)
+                    raw_score_align = 1.0 - abs(s_raw - r_raw) / 10.0
+                    raw_score_align = float(np.clip(raw_score_align, 0.0, 1.0))
+
+                    review_nlp_similarity = (
+                        0.50 * mention_sim +
+                        0.50 * aspect_sentiment_sim
+                    )
+
+                    region_sentiment_alignment = (
+                        0.45 * avg_sentiment_align +
+                        0.35 * ratio_align +
+                        0.20 * raw_score_align
+                    )
+
+                rows.append({
+                    "rec_anime_uid": rec_uid,
+                    "rec_title_display": cand["title_display"],
+                    "theme_similarity": float(cand["theme_similarity"]),
+                    "creator_similarity": float(cand["creator_similarity"]),
+                    "hybrid_meta_similarity": float(cand["hybrid_meta_similarity"]),
+                    "review_nlp_similarity": float(review_nlp_similarity),
+                    "mention_similarity": float(mention_sim),
+                    "aspect_sentiment_similarity": float(aspect_sentiment_sim),
+                    "avg_sentiment_alignment": float(avg_sentiment_align),
+                    "ratio_alignment": float(ratio_align),
+                    "raw_score_alignment": float(raw_score_align),
+                    "region_sentiment_alignment": float(region_sentiment_alignment),
+                    "quality_score": float(cand["quality_score_norm"]),
+                    "top_aspects_json": review_dict.get((rec_uid, region), {}).get("top_aspects_json", "[]")
+                })
+
+            if not rows:
+                continue
+
+            region_rank_df = pd.DataFrame(rows)
+
+            # 归一化主信号
+            region_rank_df["theme_similarity_norm"] = scale_column(region_rank_df["theme_similarity"])
+            region_rank_df["creator_similarity_norm"] = scale_column(region_rank_df["creator_similarity"])
+            region_rank_df["review_nlp_similarity_norm"] = scale_column(region_rank_df["review_nlp_similarity"])
+
+            region_rank_df["final_score"] = (
+                0.30 * region_rank_df["theme_similarity_norm"] +
+                0.22 * region_rank_df["creator_similarity_norm"] +
+                0.25 * region_rank_df["review_nlp_similarity_norm"] +
+                0.13 * region_rank_df["region_sentiment_alignment"] +
+                0.10 * region_rank_df["quality_score"]
+            )
+
+            region_rank_df = region_rank_df.sort_values(
+                by=[
+                    "final_score",
+                    "review_nlp_similarity_norm",
+                    "theme_similarity_norm",
+                    "creator_similarity_norm"
+                ],
+                ascending=False
+            ).head(TOPK_FINAL)
+
+            for rank, (_, row) in enumerate(region_rank_df.iterrows(), start=1):
+                records.append({
+                    "source_anime_uid": source_uid,
+                    "source_title_display": source["title_display"],
+                    "region": region,
+                    "rank": rank,
+                    "rec_anime_uid": row["rec_anime_uid"],
+                    "rec_title_display": row["rec_title_display"],
+                    "final_score": row["final_score"],
+                    "theme_similarity": row["theme_similarity"],
+                    "theme_similarity_norm": row["theme_similarity_norm"],
+                    "creator_similarity": row["creator_similarity"],
+                    "creator_similarity_norm": row["creator_similarity_norm"],
+                    "review_nlp_similarity": row["review_nlp_similarity"],
+                    "review_nlp_similarity_norm": row["review_nlp_similarity_norm"],
+                    "mention_similarity": row["mention_similarity"],
+                    "aspect_sentiment_similarity": row["aspect_sentiment_similarity"],
+                    "avg_sentiment_alignment": row["avg_sentiment_alignment"],
+                    "ratio_alignment": row["ratio_alignment"],
+                    "raw_score_alignment": row["raw_score_alignment"],
+                    "region_sentiment_alignment": row["region_sentiment_alignment"],
+                    "quality_score": row["quality_score"],
+                    "top_aspects_json": row["top_aspects_json"]
+                })
+
+    out_df = pd.DataFrame(records)
+    if len(out_df) == 0:
+        raise ValueError("没有生成任何动画推荐结果，请检查三个输入表是否正常。")
+
+    out_df.to_csv(OUTPUT_PATH, index=False, encoding="utf-8-sig")
+
+    print("\n========== 构建完成 ==========")
+    print(f"输出文件: {OUTPUT_PATH}")
+    print(f"总推荐记录数: {len(out_df):,}")
+
+    print("\n前10行预览：")
+    print(out_df.head(10).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
