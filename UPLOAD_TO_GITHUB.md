@@ -61,6 +61,26 @@ git commit -m "data: add core files via git lfs"
 git push
 ```
 
+你也可以不改 `.gitignore`，直接强制加入（推荐，最省事）：
+```powershell
+git add -f RecSys_Web/region_recommendations_nlp_v5_filtered.csv
+git add -f RecSys_Web/steam_games_meta.csv
+git add -f RecSys_Web/region_game_profile_v2.csv
+git add -f RecSys_Web/anime_recommendations_v8_filtered.csv
+git add -f RecSys_Web/anime_score_profile.csv
+git add -f RecSys_Web/anime_creator_profile.csv
+git add -f RecSys_Web/anime_assets_v2.csv
+git add -f RecSys_Web/BGM&MAL&ANK_Anime_Final.csv
+git add -f RecSys_Web/manga_recommendations_v4_filtered.csv
+git add -f RecSys_Web/manga_base_profile.csv
+git add -f RecSys_Web/manga_score_profile.csv
+git add -f RecSys_Web/manga_assets_v2.csv
+git add -f RecSys_Web/BGM&MAL&CS_books_FINAL.csv
+git add -f RecSys_Web/acg_portal.sqlite3
+git add -f RecSys_Web/translation_cache.jsonl
+git add -f RecSys_Web/research_metrics.json
+```
+
 ---
 
 ## 推荐上传策略（答辩期最稳）
